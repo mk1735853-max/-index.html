@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>প্রফেশনাল লোন সার্ভিস</title>
+    <style>
+        :root { --primary: #1a73e8; --error: #d93025; --success: #1e8e3e; }
+        body { font-family: 'Arial', sans-serif; background: #f8f9fa; margin: 0; padding: 15px; line-height: 1.6; }
+        .container { max-width: 650px; margin: auto; background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .hidden { display: none; }
+        h2 { color: var(--primary); text-align: center; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; color: #444; }
+        input, select, textarea { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
+        .invalid { border: 2px solid var(--error) !important; background-color: #fff8f8; }
+        .btn { background: var(--primary); color: white; border: none; padding: 15px; width: 100%; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold; margin-top: 10px; }
+        .btn:hover { opacity: 0.9; }
+        .admin-link { text-align: center; margin-top: 15px; font-size: 13px; color: #888; cursor: pointer; }
+        .img-preview { font-size: 11px; color: var(--success); margin-top: 2px; }
+        .inbox-card { border: 1px solid #ddd; padding: 15px; margin-bottom: 15px; border-radius: 8px; background: #fff; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="regPage">
+        <h2>স্বাগতম! লোনের জন্য আবেদন করুন ✨</h2>
+        <p style="text-align:center">আগে আপনার অ্যাকাউন্ট তৈরি করুন</p>
+        <div class="form-group">
+            <label>ইমেইল:</label>
+            <input type="email" id="regEmail" class="req" placeholder="example@mail.com">
+        </div>
+        <div class="form-group">
+            <label>নতুন পাসওয়ার্ড:</label>
+            <input type="password" id="regPass" class="req" placeholder="পাসওয়ার্ড দিন">
+        </div>
+        <div class="form-group">
+            <label>কনফার্ম পাসওয়ার্ড:</label>
+            <input type="password" id="regConfirm" class="req" placeholder="আবার পাসওয়ার্ড দিন">
+        </div>
+        <button class="btn" onclick="handleRegister()">রেজিস্ট্রেশন করুন</button>
+        <p style="text-align:center">অ্যাকাউন্ট আছে? <a href="#" onclick="showPage('loginPage')">লগইন করুন</a></p>
+    </div>
+
+    <div id="loginPage" class="hidden">
+        <h2>লগইন করুন 🔑</h2>
+        <div class="form-group">
+            <input type="email" id="loginEmail" placeholder="আপনার ইমেইল">
+        </div>
+        <div class="form-group">
+            <input type="password" id="loginPass" placeholder="পাসওয়ার্ড">
+        </div>
+        <button class="btn" onclick="handleLogin()">প্রবেশ করুন</button>
+        <div class="admin-link" onclick="openAdmin()">অ্যাডমিন ইনবক্স (গোপন)</div>
+    </div>
+
+    <div id="loanFormPage" class="hidden">
+        <h2>আবেদন ফরম পূরণ করুন 📝</h2>
+        <div id="fullForm">
+            <label>ফাস্ট নেম ও লাস্ট নেম:</label>
+            <input type="text" id="name" class="req-loan" placeholder="আপনার পুরো নাম">
+
+            <label>পেশা ও আপনি কি করেন:</label>
+            <input type="text" id="job" class="req-loan" placeholder="যেমন: ব্যবসা/চাকরি">
+
+            <label>অবস্থান:</label>
+            <select id="living" class="req-loan">
+                <option value="">নির্বাচন করুন</option>
+                <option value="বাংলাদেশ">বাংলাদেশ</option>
+                <option value="প্রবাস">প্রবাস</option>
+            </select>
+
+            <label>বিভাগ, জেলা ও থানার নাম:</label>
+            <input type="text" id="address" class="req-loan" placeholder="যেমন: ঢাকা, মিরপুর">
+
+            <label>আপনার এক কপি ছবি (File):</label>
+            <input type="file" id="userPhoto" class="req-loan" accept="image/*">
+
+            <label>আইডি কার্ডের সামনের ছবি:</label>
+            <input type="file" id="idFront" class="req-loan" accept="image/*">
+
+            <label>আইডি কার্ডের পিছনের ছবি:</label>
+            <input type="file" id="idBack" class="req-loan" accept="image/*">
+
+            <hr><h3>গ্যারান্টার/অভিভাবকের তথ্য</h3>
+            <label>মা-বাবার আইডি কার্ডের ছবি:</label>
+            <input type="file" id="parentID" class="req-loan" accept="image/*">
+
+            <label>মা-বাবার ফোন নাম্বার:</label>
+            <input type="tel" id="parentPhone" class="req-loan" placeholder="01XXXXXXXXX">
+
+            <label>গ্যারান্টার আপনার কি হয় ও তার ছবি:</label>
+            <input type="text" id="guarantorRelation" class="req-loan" placeholder="সম্পর্ক">
+            <input type="file" id="guarantorPhoto" class="req-loan" accept="image/*">
+
+            <hr><h3>লোনের বিবরণ</h3>
+            <label>কত লক্ষ টাকা লোন নেবেন?</label>
+            <input type="number" id="loanAmount" class="req-loan" placeholder="পরিমাণ লিখুন">
+
+            <label>কত মাসের জন্য?</label>
+            <select id="loanPeriod" class="req-loan">
+                <option value="">সময় নির্বাচন করুন</option>
+                <option value="১২ মাস">১২ মাস</option>
+                <option value="২ বছর">২ বছর</option>
+                <option value="৫ বছর">৫ বছর</option>
+                <option value="১০ বছর">১০ বছর</option>
+            </select>
+
+            <label>আপনার হোয়াটসঅ্যাপ নাম্বার:</label>
+            <input type="tel" id="userWA" class="req-loan" placeholder="01XXXXXXXXX">
+
+            <button class="btn" onclick="submitFullLoan()">আবেদন জমা দিন</button>
+        </div>
+    </div>
+
+    <div id="homePage" class="hidden">
+        <h2 style="color: var(--success);">আবেদন সফল হয়েছে! ✅</h2>
+        <div id="userDisplay" style="background: #f0f7f0; padding: 15px; border-radius: 8px;"></div>
+        <p><b>ব্যাংকের ম্যানেজার আপনাকে যথাসম্ভব ফোন করবে।</b></p>
+        <hr>
+        <p>• আপনার আবেদন প্রক্রিয়া দেখুন: <span style="color:blue">প্রসেসিং...</span></p>
+        <p>• কারা লোন পেয়েছে: <marquee>রহিম (ঢাকা), সুমি (বগুড়া), আকাশ (সিলেট)...</marquee></p>
+        <p>• ম্যানেজার আপনাকে ৫ ঘণ্টার মধ্যে যোগাযোগ করবে।</p>
+        <div style="background: #eef; padding: 10px; margin-top: 10px;">
+            <strong>চ্যাট অপশন:</strong> <br>
+            <textarea placeholder="ম্যানেজারকে মেসেজ লিখুন..."></textarea>
+            <button class="btn" style="padding: 5px; font-size: 12px;" onclick="alert('মেসেজ পাঠানো হয়েছে!')">পাঠান</button>
+        </div>
+        <button class="btn" style="background:#555" onclick="location.reload()">লগ আউট</button>
+    </div>
+
+    <div id="adminInbox" class="hidden">
+        <h2>ইনবক্স (সব আবেদনকারীর তালিকা) 📂</h2>
+        <div id="inboxItems"></div>
+        <button class="btn" onclick="showPage('loginPage')">ফিরে যান</button>
+    </div>
+</div>
+
+<script>
+    function showPage(id) {
+        document.querySelectorAll('.container > div').forEach(div => div.classList.add('hidden'));
+        document.getElementById(id).classList.remove('hidden');
+    }
+
+    function handleRegister() {
+        let valid = true;
+        document.querySelectorAll('.req').forEach(i => {
+            if(!i.value) { i.classList.add('invalid'); valid = false; }
+            else i.classList.remove('invalid');
+        });
+        if(valid) {
+            localStorage.setItem('u_email', document.getElementById('regEmail').value);
+            localStorage.setItem('u_pass', document.getElementById('regPass').value);
+            alert('রেজিস্ট্রেশন সফল! এখন লগইন করুন।');
+            showPage('loginPage');
+        }
+    }
+
+    function handleLogin() {
+        const e = document.getElementById('loginEmail').value;
+        const p = document.getElementById('loginPass').value;
+        if(e === localStorage.getItem('u_email') && p === localStorage.getItem('u_pass')) {
+            showPage('loanFormPage');
+        } else { alert('ভুল ইমেইল বা পাসওয়ার্ড!'); }
+    }
+
+    function submitFullLoan() {
+        let valid = true;
+        let data = {};
+        document.querySelectorAll('.req-loan').forEach(i => {
+            if(!i.value) { i.classList.add('invalid'); valid = false; }
+            else { 
+                i.classList.remove('invalid');
+                data[i.id] = i.value;
+            }
+        });
+
+        if(!valid) { alert('সবগুলো তথ্য এবং ছবি সঠিকভাবে পূরণ করুন!'); return; }
+
+        // ডেটা সেভ করা (localStorage এ)
+        let inbox = JSON.parse(localStorage.getItem('loan_inbox') || '[]');
+        data.date = new Date().toLocaleString();
+        inbox.push(data);
+        localStorage.setItem('loan_inbox', JSON.stringify(inbox));
+
+        // সাকসেস পেজে ইউজার ডেটা দেখানো
+        document.getElementById('userDisplay').innerHTML = `
+            <b>নাম:</b> ${data.name} <br>
+            <b>হোয়াটসঅ্যাপ:</b> ${data.userWA} <br>
+            <b>লোন:</b> ${data.loanAmount} লক্ষ (${data.loanPeriod})
+        `;
+        showPage('homePage');
+    }
+
+    function openAdmin() {
+        const pin = prompt("অ্যাডমিন পিন দিন:");
+        if(pin === "1234") {
+            const list = document.getElementById('inboxItems');
+            const data = JSON.parse(localStorage.getItem('loan_inbox') || '[]');
+            list.innerHTML = data.length ? '' : 'কোনো আবেদন নেই।';
+            data.forEach((item, index) => {
+                list.innerHTML += `
+                    <div class="inbox-card">
+                        <b>আবেদনকারী ${index+1}:</b> ${item.name} <br>
+                        <b>পেশা:</b> ${item.job} | <b>লোন:</b> ${item.loanAmount} লক্ষ <br>
+                        <b>হোয়াটসঅ্যাপ:</b> ${item.userWA} | <b>পিতা/মাতার ফোন:</b> ${item.parentPhone} <br>
+                        <small>সময়: ${item.date}</small>
+                    </div>`;
+            });
+            showPage('adminInbox');
+        }
+    }
+</script>
+</body>
+              </html>
